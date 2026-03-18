@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>豆包对话管理</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>📥 对话管理</h1>
+        <button id="btn-export-all" class="btn-icon" title="导出全部">📦</button>
+      </div>
+
+      <!-- 搜索 -->
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜索对话内容...">
+      </div>
+
+      <!-- 筛选 -->
+      <div class="filters">
+        <select id="filter-tag">
+          <option value="">所有标签</option>
+        </select>
+        <select id="filter-sort">
+          <option value="newest">最新优先</option>
+          <option value="oldest">最早优先</option>
+          <option value="title">按标题</option>
+        </select>
+      </div>
+
+      <!-- 对话列表 -->
+      <div id="conversation-list" class="conversation-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 空状态 -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>选择一个对话查看</h2>
+        <p>从左侧列表选择对话，或在豆包页面保存新对话</p>
+        <a href="https://www.doubao.com/" target="_blank" class="btn btn-primary">
+          打开豆包
+        </a>
+      </div>
+
+      <!-- 对话详情 -->
+      <div id="conversation-detail" class="conversation-detail" style="display:none">
+        <div class="detail-header">
+          <h2 id="detail-title">对话标题</h2>
+          <div class="detail-actions">
+            <button id="btn-star" class="btn-icon" title="收藏">⭐</button>
+            <button id="btn-export-md" class="btn-icon" title="导出 Markdown">📄</button>
+            <button id="btn-delete" class="btn-icon btn-danger" title="删除">🗑️</button>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <span id="detail-date"></span>
+          <span>·</span>
+          <span id="detail-count"></span>
+          <span>·</span>
+          <div id="detail-tags" class="tags"></div>
+        </div>
+
+        <!-- 标签编辑 -->
+        <div class="tag-editor">
+          <input type="text" id="new-tag-input" placeholder="添加标签...">
+          <button id="btn-add-tag" class="btn-small">添加</button>
+        </div>
+
+        <!-- 消息列表 -->
+        <div id="messages-container" class="messages"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 删除确认弹窗 -->
+  <div id="delete-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h3>确认删除</h3>
+      <p>确定要删除这个对话吗？此操作不可恢复。</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-delete" class="btn btn-secondary">取消</button>
+        <button id="btn-confirm-delete" class="btn btn-danger">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="viewer.js"></script>
+</body>
+</html>

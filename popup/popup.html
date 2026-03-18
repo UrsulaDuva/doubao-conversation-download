@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>豆包对话导出助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- 头部 -->
+    <header class="header">
+      <div class="logo">📥</div>
+      <div class="title">
+        <h1>豆包对话导出助手</h1>
+        <span class="version">v2.5</span>
+      </div>
+    </header>
+
+    <!-- 统计卡片 -->
+    <div class="stats-card">
+      <div class="stat">
+        <span class="stat-value" id="conv-count">0</span>
+        <span class="stat-label">已保存对话</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="msg-count">0</span>
+        <span class="stat-label">消息总数</span>
+      </div>
+    </div>
+
+    <!-- 主要操作 -->
+    <div class="actions">
+      <button id="btn-save-current" class="btn btn-primary">
+        <span class="btn-icon">💾</span>
+        保存当前对话
+      </button>
+      <button id="btn-export-current" class="btn btn-secondary">
+        <span class="btn-icon">📄</span>
+        导出当前对话 (MD)
+      </button>
+      <button id="btn-debug" class="btn btn-secondary btn-debug">
+        <span class="btn-icon">🔍</span>
+        调试：查看抓取内容
+      </button>
+    </div>
+
+    <!-- 导出全部 -->
+    <div class="actions-secondary">
+      <button id="btn-export-all" class="btn btn-outline">
+        📦 导出全部对话
+      </button>
+      <button id="btn-open-manager" class="btn btn-outline">
+        📋 打开对话管理
+      </button>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜索已保存的对话...">
+      <button id="btn-search">🔍</button>
+    </div>
+
+    <!-- 搜索结果 -->
+    <div id="search-results" class="search-results"></div>
+
+    <!-- 底部 -->
+    <div class="footer">
+      <button id="btn-import" class="btn-link">导入数据</button>
+      <span class="divider">|</span>
+      <button id="btn-clear" class="btn-link btn-danger">清除数据</button>
+    </div>
+  </div>
+
+  <!-- 隐藏的文件输入 -->
+  <input type="file" id="import-file" accept=".json" style="display:none">
+
+  <!-- 调试弹窗 -->
+  <div id="debug-modal" class="modal" style="display:none">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3>抓取内容调试</h3>
+        <button id="btn-close-debug" class="btn-close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="debug-info">
+          <p><strong>页面 URL:</strong> <span id="debug-url"></span></p>
+          <p><strong>对话标题:</strong> <span id="debug-title"></span></p>
+          <p><strong>消息数量:</strong> <span id="debug-count"></span></p>
+        </div>
+        <div class="debug-messages">
+          <h4>抓取到的消息:</h4>
+          <pre id="debug-output"></pre>
+        </div>
+        <div class="debug-dom">
+          <h4>DOM 结构分析:</h4>
+          <pre id="debug-dom-output"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-copy-debug" class="btn btn-secondary">复制调试信息</button>
+        <button id="btn-close-debug-2" class="btn btn-primary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
